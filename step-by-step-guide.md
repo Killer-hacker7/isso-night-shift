@@ -98,13 +98,12 @@ git push -u origin main
 4. Note your **organization key** and **project key**.
 5. Create a **token** (My Account > Security) and keep it private.
 
-### Step 10. 🧍 Turn on Tirion Vortex
-In the Tirion terminal app, inside `isso-night-shift`, run:
-```
-/config vortex
-```
-Sign in and select `isso-night-shift`. Now Tirion checks its own code against SonarQube while writing.
-- ✅ Tirion shows Vortex is connected.
+### Step 10. Verify SonarQube Cloud directly (no Vortex needed)
+Tirion Vortex requires a paid subscription and is **not mandatory**. Instead of `/config vortex`:
+1. Use SonarQube Cloud directly (free for public projects) via the web dashboard or its Web API (`SONAR_TOKEN`).
+2. After pushing code, check the SonarQube Cloud scan/quality gate result.
+3. If any issues appear, pass the issue details to Tirion to fix them.
+- ✅ You can view your project and quality gate status in SonarQube Cloud.
 
 ---
 

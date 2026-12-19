@@ -16,6 +16,7 @@ Persistent context for AI agents (Antigravity, Tirion) across sessions. Read at 
 - Integration tier aimed for: **Best**. Omega hands every change to `tirion --prompt`; nothing merges until SonarQube passes.
 - No auto-merge. Fixes stay on `nightshift/<task_id>` branches.
 - Deterministic task IDs; atomic per-step checkpoints in `state/` (gitignored).
+- Vortex skipped (requires a paid subscription). SonarQube Cloud is checked directly via its Web API/dashboard (free for public projects), and issues are handed to Tirion to fix.
 - Six-hour shift target: evening of Dec 21 (buffer before deadline).
 
 ## Key constraints (quick reference)
@@ -61,6 +62,7 @@ and items needing human review. Add a README with setup steps and a
 ## Progress log
 _Append one line per session: date, what was done, what's next._
 - 2026-12-18: Planning docs created (prd, architecture, rules, design, tasks, memory). Next: Phase 0-1 in `tasks.md`.
+- 2026-12-19: Repo pushed with MIT license; Phase 0-1 manual setup completed. Removed Vortex requirement (requires paid subscription; using SonarQube Cloud API/dashboard directly). Next: Phase 2 starter prompt in Tirion + `.env.example` and `sonar-project.properties`.
 
 ## Open questions
 - Which OS/machine will run the 6-hour shift (must stay awake, plugged in)?

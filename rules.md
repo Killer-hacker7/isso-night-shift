@@ -46,7 +46,7 @@ Read this file, `prd.md`, `architecture.md`, `design.md`, `tasks.md` and `memory
 
 ## F. Workflow for every change
 1. Plan first (short), then implement.
-2. Use Tirion for code generation with Vortex enabled so SonarQube issues are fixed as you go.
+2. Use Tirion for code generation; verify code quality directly via SonarQube Cloud (API/dashboard) without Vortex.
 3. Run `npm test` and check SonarQube locally/Cloud.
 4. Commit small with clear messages (`feat:`, `fix:`, `docs:`, `test:`).
 5. Update `tasks.md` and `memory.md`.

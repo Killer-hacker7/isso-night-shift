@@ -15,20 +15,21 @@ Legend: `[ ]` todo, `[x]` done. Update this file after every session.
 | Wed Dec 23 | Submit early (target before 6 PM IST) |
 
 ## Phase 0: Prerequisites
-- [ ] Confirm Node.js >= 22.18 and Git installed
-- [ ] Register for the Night Shift hackathon on WeMakeDevs (each member individually)
-- [ ] Install Tirion (Windows: use the PowerShell install steps from the Tirion repo) and connect a model provider
-- [ ] `npm i -g @future-agi/omega` then `omega setup`
-- [ ] Star `future-agi/omega` on GitHub (bonus draw)
-- [ ] Fork `isso-comments/isso`, clone next to the submission repo, confirm its tests run locally
+- [x] Confirm Node.js >= 22.18 and Git installed
+- [x] Register for the Night Shift hackathon on WeMakeDevs (each member individually)
+- [x] Install Tirion (Windows: use the PowerShell install steps from the Tirion repo) and connect a model provider
+- [x] `npm i -g @future-agi/omega` then `omega setup`
+- [x] Star `future-agi/omega` on GitHub (bonus draw)
+- [x] Fork `isso-comments/isso`, clone next to the submission repo, confirm its tests run locally
 
 ## Phase 1: Submission repo + SonarQube
-- [ ] Create `isso-night-shift` (after Dec 17 12:01 AM IST), `git init -b main`
-- [ ] Add MIT LICENSE, `.gitignore` (`.env`, `state/`, `node_modules/`), `.env.example`
-- [ ] Push as a **public** GitHub repo
-- [ ] Import into SonarQube Cloud (GitHub login, public project)
+- [x] Create `isso-night-shift` (after Dec 17 12:01 AM IST), `git init -b main`
+- [x] Add MIT LICENSE and `.gitignore` (`.env`, `state/`, `node_modules/`)
+- [ ] Add `.env.example`
+- [x] Push as a **public** GitHub repo
+- [x] Import into SonarQube Cloud (GitHub login, public project)
 - [ ] Add `sonar-project.properties`; do not change the quality gate
-- [ ] Run `/config vortex` in Tirion and select the project
+- [ ] Confirm SonarQube Cloud API/dashboard works directly (Vortex skipped — requires a paid subscription, not needed)
 - [ ] Confirm first scan shows gate PASSED
 
 ## Phase 2: Scaffold with the one-prompt starter

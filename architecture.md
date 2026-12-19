@@ -15,7 +15,7 @@ workspace/
 ## 2. Stack
 - Node.js >= 22.18, ES modules
 - `@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory` (never the `@omega` scope)
-- Tirion (headless: `tirion --prompt`), Vortex enabled for SonarQube checks
+- Tirion (headless: `tirion --prompt`); SonarQube Cloud checked directly via Web API/dashboard (Vortex not used — requires a paid subscription)
 - SonarQube Cloud (free for public projects)
 - Git + GitHub CLI (optional) for branches and PRs
 - Python tooling inside the isso fork (pytest, pip) for verification
