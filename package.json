@@ -1,0 +1,21 @@
+{
+  "name": "isso-night-shift",
+  "version": "1.0.0",
+  "description": "Omega agent team for maintenance of isso fork",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "report": "node src/report.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.0.0",
+    "@future-agi/omega-sdk": "^1.0.0",
+    "@future-agi/omega-memory": "^1.0.0"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0"
+  }
+}

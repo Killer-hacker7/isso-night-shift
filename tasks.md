@@ -25,43 +25,43 @@ Legend: `[ ]` todo, `[x]` done. Update this file after every session.
 ## Phase 1: Submission repo + SonarQube
 - [x] Create `isso-night-shift` (after Dec 17 12:01 AM IST), `git init -b main`
 - [x] Add MIT LICENSE and `.gitignore` (`.env`, `state/`, `node_modules/`)
-- [ ] Add `.env.example`
+- [x] Add `.env.example`
 - [x] Push as a **public** GitHub repo
 - [x] Import into SonarQube Cloud (GitHub login, public project)
-- [ ] Add `sonar-project.properties`; do not change the quality gate
+- [x] Add `sonar-project.properties`; do not change the quality gate
 - [ ] Confirm SonarQube Cloud API/dashboard works directly (Vortex skipped — requires a paid subscription, not needed)
 - [ ] Confirm first scan shows gate PASSED
 
 ## Phase 2: Scaffold with the one-prompt starter
-- [ ] Paste the starter prompt into Tirion (see `memory.md`), let it plan first
-- [ ] Verify only `@future-agi/*` packages installed (no `@omega`)
-- [ ] Review cookbook references: 39 crash-safe, 41 nightly scheduled, 52 supervise CLI subagents, 46 planner-solver-verifier
-- [ ] Project structure matches `architecture.md`
+- [x] Paste the starter prompt into Tirion (see `memory.md`), let it plan first
+- [x] Verify only `@future-agi/*` packages installed (no `@omega`)
+- [x] Review cookbook references: 39 crash-safe, 41 nightly scheduled, 52 supervise CLI subagents, 46 planner-solver-verifier
+- [x] Project structure matches `architecture.md`
 
 ## Phase 3: Core infrastructure
-- [ ] `lib/checkpoint.js`: atomic writes, load/save, task upsert
-- [ ] Deterministic task ID function + unit tests
-- [ ] Lock file with heartbeat + stale-lock detection
-- [ ] `lib/logger.js` with required line format
-- [ ] Resume logic: continue at `step + 1`, skip completed steps
-- [ ] Tests: resume at step 4 does not re-run steps 1-3
+- [x] `lib/checkpoint.js`: atomic writes, load/save, task upsert
+- [x] Deterministic task ID function + unit tests
+- [x] Lock file with heartbeat + stale-lock detection
+- [x] `lib/logger.js` with required line format
+- [x] Resume logic: continue at `step + 1`, skip completed steps
+- [x] Tests: resume at step 4 does not re-run steps 1-3
 
 ## Phase 4: Agents + tool integration
-- [ ] Inspector: SonarQube issues fetch
-- [ ] Inspector: `pip list --outdated` check
-- [ ] Inspector: docs-vs-code mismatch heuristic
-- [ ] Inspector: dedupe against existing checkpoint
-- [ ] `lib/tirion.js`: headless wrapper (`tirion --prompt`) with timeout/retry, non-interactive
-- [ ] Fixer: 6 steps (branch, tirion, test, sonar, record, decide)
-- [ ] Gate check never blocks on interactive input
-- [ ] Scheduler: repeated passes for `SHIFT_HOURS`, log each pass even with 0 findings
-- [ ] Human review queue rules (risky/ambiguous => `needs_review`)
+- [x] Inspector: SonarQube issues fetch
+- [x] Inspector: `pip list --outdated` check
+- [x] Inspector: docs-vs-code mismatch heuristic
+- [x] Inspector: dedupe against existing checkpoint
+- [x] `lib/tirion.js`: headless wrapper (`tirion --prompt`) with timeout/retry, non-interactive
+- [x] Fixer: 6 steps (branch, tirion, test, sonar, record, decide)
+- [x] Gate check never blocks on interactive input
+- [x] Scheduler: repeated passes for `SHIFT_HOURS`, log each pass even with 0 findings
+- [x] Human review queue rules (risky/ambiguous => `needs_review`)
 
 ## Phase 5: Report + README
-- [ ] `report.js` renders the four-section Morning Report
+- [x] `report.js` renders the four-section Morning Report
 - [ ] Sample report generated from a real short run
-- [ ] README per `design.md` structure, with the pull-the-plug steps
-- [ ] List any non-Tirion AI tools used (e.g., Antigravity) in README
+- [x] README per `design.md` structure, with the pull-the-plug steps
+- [x] List any non-Tirion AI tools used (e.g., Antigravity) in README
 
 ## Phase 6: Verification
 - [ ] Push to `main`, SonarQube gate PASSED, zero open blocker issues
