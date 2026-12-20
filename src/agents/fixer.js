@@ -14,6 +14,44 @@ const TOTAL_STEPS = 6;
 const STEP_NAMES = ['branch', 'tirion', 'test', 'sonar', 'record', 'decide'];
 const TEST_TIMEOUT_MS = 5 * 60 * 1000;
 
+const TEST_COMMANDS = [
+  ['pytest', []],
+  ['py', ['-m', 'pytest']],
+  ['python', ['-m', 'pytest']],
+  ['py', ['-m', 'unittest', 'discover', '-s', 'isso/tests']],
+  ['python', ['-m', 'unittest', 'discover', '-s', 'isso/tests']],
+];
+
+function isRunnerMissing(error) {
+  const msg = error?.message || '';
+  return error?.code === 'ENOENT' || /No module named pytest/i.test(msg);
+}
+
+/**
+ * Runs the target repository's Python test suite, falling back across common
+ * Windows/POSIX launchers when `pytest` is not on PATH or not installed.
+ */
+export async function runProjectTests(projectPath, execFn = execFilePromise) {
+  let lastError;
+  for (const [cmd, args] of TEST_COMMANDS) {
+    try {
+      await execFn(cmd, args, {
+        cwd: projectPath,
+        timeout: TEST_TIMEOUT_MS,
+        windowsHide: true,
+      });
+      return `${cmd} ${args.join(' ')}`.trim();
+    } catch (error) {
+      if (isRunnerMissing(error)) {
+        lastError = error;
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError || new Error('No Python test runner found (pytest or unittest).');
+}
+
 const HIGH_RISK_PATTERN = /\b(auth|password|secret|token|security|schema|migration|crypto|sql|drop\s+table)\b/i;
 
 /**
@@ -60,8 +98,8 @@ function defaultStepHandlers(projectPath, options = {}) {
       return 'tirion draft complete';
     },
     async 3() {
-      await execFn('pytest', [], { cwd: projectPath, timeout: TEST_TIMEOUT_MS, windowsHide: true });
-      return 'tests passed';
+      const runner = await runProjectTests(projectPath, execFn);
+      return `tests passed (${runner})`;
     },
     async 4(task) {
       task.gate = await sonarGateFn({ branch: task.branch });

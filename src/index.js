@@ -1,6 +1,6 @@
 import { loadEnvFile } from './lib/env.js';
-import { runInspector } from './agents/inspector.js';
-import { runFixer } from './agents/fixer.js';
+import { runInspector, scanDocsMismatches, scanOutdatedDeps } from './agents/inspector.js';
+import { runFixer, runProjectTests } from './agents/fixer.js';
 import {
   DEFAULT_STATE_DIR,
   acquireLock,
@@ -12,6 +12,9 @@ import {
   writeCheckpoint,
 } from './lib/checkpoint.js';
 import { logEvent } from './lib/logger.js';
+import { createNightShiftTeam, createOmegaMemory, recordOmegaEvent } from './lib/omega.js';
+import { fetchSonarIssues, waitForQualityGate } from './lib/sonar.js';
+import { runTirionHeadless } from './lib/tirion.js';
 import { DEFAULT_REPORT_PATH, writeMorningReport } from './report.js';
 import { runScheduler } from './scheduler.js';
 
@@ -22,10 +25,26 @@ const ONCE_MODE = process.argv.includes('--once');
 const SHIFT_HOURS = Number(process.env.SHIFT_HOURS || 6.5);
 const PASS_INTERVAL_MIN = Number(process.env.PASS_INTERVAL_MIN || 30);
 
-function handleRecovery(existing, staleSince) {
+const omegaTeam = createNightShiftTeam({
+  scanSonarFn: fetchSonarIssues,
+  scanDepsFn: () => scanOutdatedDeps(PROJECT_PATH),
+  scanDocsFn: () => scanDocsMismatches(PROJECT_PATH),
+  runTirionFn: runTirionHeadless,
+  runTestsFn: () => runProjectTests(PROJECT_PATH),
+  checkGateFn: waitForQualityGate,
+});
+const omegaMemory = createOmegaMemory(DEFAULT_STATE_DIR);
+
+async function handleRecovery(existing, staleSince) {
   const msg = `interruption detected (lock stale since ${staleSince})`;
   console.log(`[RECOVERY] ${msg}`);
   logEvent('orchestrator', 0, msg);
+  await recordOmegaEvent(omegaMemory, {
+    runId: existing?.run_id,
+    role: 'orchestrator',
+    summary: msg,
+    tags: ['recovery'],
+  });
 
   if (!existing) {
     return;
@@ -47,6 +66,12 @@ function handleRecovery(existing, staleSince) {
     const resumeMsg = `resuming task ${resume.task.id} at step ${resume.nextStep}/${resume.task.total_steps}${skipText}`;
     console.log(`[RECOVERY] ${resumeMsg}`);
     logEvent('orchestrator', resume.nextStep, resumeMsg);
+    await recordOmegaEvent(omegaMemory, {
+      runId: existing.run_id,
+      role: 'orchestrator',
+      summary: resumeMsg,
+      tags: ['resume'],
+    });
   }
 }
 
@@ -68,7 +93,14 @@ async function runSinglePass() {
   writeMorningReport(latest, DEFAULT_REPORT_PATH);
 
   const added = latest.tasks.length - beforeCount;
-  return `${added} new finding(s), ${latest.tasks.length} total`;
+  const summary = `${added} new finding(s), ${latest.tasks.length} total`;
+  await recordOmegaEvent(omegaMemory, {
+    runId: latest.run_id,
+    role: 'scheduler',
+    summary: `pass ${latest.pass}: ${summary}`,
+    tags: ['pass'],
+  });
+  return summary;
 }
 
 async function main() {
@@ -80,13 +112,14 @@ async function main() {
 
   try {
     if (interrupted) {
-      handleRecovery(existing, staleSince);
+      await handleRecovery(existing, staleSince);
     }
 
     heartbeatLock(DEFAULT_STATE_DIR);
     const modeLabel = ONCE_MODE ? 'single pass' : `shift=${SHIFT_HOURS}h interval=${PASS_INTERVAL_MIN}m`;
-    console.log(`Starting night-shift run=${runId} (${modeLabel})`);
-    logEvent('orchestrator', 0, `run started (${modeLabel})`);
+    const teamLabel = omegaTeam.agentNames.join(', ');
+    console.log(`Starting night-shift run=${runId} (${modeLabel}) omega_agents=[${teamLabel}]`);
+    logEvent('orchestrator', 0, `run started (${modeLabel}) omega_agents=${teamLabel}`);
 
     const result = await runScheduler({
       runPassFn: runSinglePass,

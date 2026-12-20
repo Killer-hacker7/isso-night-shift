@@ -59,7 +59,7 @@ Legend: `[ ]` todo, `[x]` done. Update this file after every session.
 
 ## Phase 5: Report + README
 - [x] `report.js` renders the four-section Morning Report
-- [ ] Sample report generated from a real short run
+- [x] Sample report generated from a real short run
 - [x] README per `design.md` structure, with the pull-the-plug steps
 - [x] List any non-Tirion AI tools used (e.g., Antigravity) in README
 

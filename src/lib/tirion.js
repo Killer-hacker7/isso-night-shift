@@ -3,29 +3,40 @@ import { promisify } from 'node:util';
 
 const execFilePromise = promisify(execFile);
 const DEFAULT_TIMEOUT_MS = 10 * 60 * 1000;
+const DEFAULT_TIRION_TIMEOUT_SEC = 540;
 const DEFAULT_MAX_RETRIES = 2;
 
 /**
  * Invokes Tirion in headless mode (`tirion --prompt`) inside projectPath.
- * Non-interactive, with timeout and bounded retries.
+ * Uses allow-and-record permission mode and a 540s wall-clock limit so unattended
+ * runs never block on interactive prompts or hit the outer timeout abruptly.
  */
 export async function runTirionHeadless(
   prompt,
   projectPath,
   {
     timeoutMs = DEFAULT_TIMEOUT_MS,
+    tirionTimeoutSec = DEFAULT_TIRION_TIMEOUT_SEC,
     maxRetries = DEFAULT_MAX_RETRIES,
     tirionBin = process.env.TIRION_BIN || 'tirion',
     execFn = execFilePromise,
   } = {},
 ) {
   let lastError;
+  const args = [
+    '--prompt-permission-mode',
+    'allow-and-record',
+    '--timeout',
+    String(tirionTimeoutSec),
+    '--prompt',
+    prompt,
+  ];
 
   for (let attempt = 1; attempt <= maxRetries; attempt += 1) {
     try {
       const { stdout, stderr } = await execFn(
         tirionBin,
-        ['--prompt', prompt],
+        args,
         { cwd: projectPath, timeout: timeoutMs, windowsHide: true },
       );
 

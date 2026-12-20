@@ -6,7 +6,7 @@ import { afterEach, describe, it } from 'node:test';
 import { loadEnvFile } from '../src/lib/env.js';
 import { fetchQualityGate, fetchSonarIssues, waitForQualityGate } from '../src/lib/sonar.js';
 import { runInspector, scanDocsMismatches } from '../src/agents/inspector.js';
-import { assessReviewDecision } from '../src/agents/fixer.js';
+import { assessReviewDecision, runProjectTests } from '../src/agents/fixer.js';
 import { runScheduler } from '../src/scheduler.js';
 import { generateMorningReport } from '../src/report.js';
 import { readCheckpoint } from '../src/lib/checkpoint.js';
@@ -151,6 +151,31 @@ describe('fixer review decision', () => {
       gate: 'PASSED',
     });
     assert.equal(ok.status, 'verified');
+  });
+
+  it('falls back to py unittest when pytest is missing', async () => {
+    const calls = [];
+    const fakeExec = async (cmd, args) => {
+      calls.push([cmd, ...args].join(' '));
+      if (cmd === 'pytest') {
+        const err = new Error('spawn pytest ENOENT');
+        err.code = 'ENOENT';
+        throw err;
+      }
+      if (cmd === 'py' && args.includes('pytest')) {
+        throw new Error('No module named pytest');
+      }
+      if (cmd === 'python' && args.includes('pytest')) {
+        const err = new Error('spawn python ENOENT');
+        err.code = 'ENOENT';
+        throw err;
+      }
+      return { stdout: 'OK', stderr: '' };
+    };
+
+    const runner = await runProjectTests('.', fakeExec);
+    assert.equal(runner, 'py -m unittest discover -s isso/tests');
+    assert.equal(calls.length, 4);
   });
 });
 
