@@ -48,7 +48,7 @@ function listPythonFiles(dirPath, collected = []) {
  */
 export function scanPythonCodeIssues(projectPath, maxFindings = MAX_CODE_FINDINGS) {
   const pkgDir = path.join(projectPath, 'isso');
-  const files = listPythonFiles(pkgDir).sort();
+  const files = listPythonFiles(pkgDir).sort((a, b) => a.localeCompare(b));
   const findings = [];
 
   for (const fullPath of files) {
