@@ -73,7 +73,7 @@ On Windows PowerShell, if `npm.ps1` is blocked by execution policy, run `node sr
 - **Tirion** — main code builder (initial project scaffold and headless `tirion --prompt` fixes on `isso`).
 - **Omega** (`@future-agi/omega-core`, `@future-agi/omega-sdk`, `@future-agi/omega-memory`) — agent framework reference.
 - **SonarQube Cloud** — static analysis and quality gate verification via Web API/dashboard.
-- **Antigravity** — additional AI tool used to assist with planning docs, debugging Tirion's initial scaffold, hardening crash-safe infrastructure, wiring SonarQube/scheduler modules, and writing unit tests.
+
 
 ## License
 MIT — see [LICENSE](LICENSE).
