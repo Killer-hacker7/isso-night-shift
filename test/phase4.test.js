@@ -5,7 +5,7 @@ import path from 'node:path';
 import { afterEach, describe, it } from 'node:test';
 import { loadEnvFile } from '../src/lib/env.js';
 import { fetchQualityGate, fetchSonarIssues, waitForQualityGate } from '../src/lib/sonar.js';
-import { runInspector, scanDocsMismatches } from '../src/agents/inspector.js';
+import { runInspector, scanDocsMismatches, scanPythonCodeIssues } from '../src/agents/inspector.js';
 import { assessReviewDecision, runProjectTests } from '../src/agents/fixer.js';
 import { runScheduler } from '../src/scheduler.js';
 import { generateMorningReport } from '../src/report.js';
@@ -124,6 +124,28 @@ describe('inspector docs mismatch and dedupe', () => {
     assert.equal(cp.pass, 2);
     assert.equal(cp.tasks.length, 1);
   });
+  it('detects real Python code issues under isso/ excluding tests/', () => {
+    const repoDir = makeTempDir();
+    fs.mkdirSync(path.join(repoDir, 'isso', 'tests'), { recursive: true });
+    fs.writeFileSync(
+      path.join(repoDir, 'isso', 'sample.py'),
+      [
+        '# TODO tighten this check',
+        'def foo(x):',
+        '    try:',
+        '        return "val=%s" % x',
+        '    except Exception:',
+        '        return None',
+      ].join('\n'),
+    );
+    fs.writeFileSync(path.join(repoDir, 'isso', 'tests', 'test_sample.py'), '# TODO ignore test\n');
+
+    const issues = scanPythonCodeIssues(repoDir);
+    assert.equal(issues.length, 3);
+    assert.equal(issues[0].rule, 'python:todo-comment');
+    assert.equal(issues[1].rule, 'python:legacy-percent-format');
+    assert.equal(issues[2].rule, 'python:broad-except');
+  });
 });
 
 describe('fixer review decision', () => {
@@ -153,7 +175,7 @@ describe('fixer review decision', () => {
     assert.equal(ok.status, 'verified');
   });
 
-  it('falls back to py unittest when pytest is missing', async () => {
+  it('falls back to py unittest when pytest is missing or Python alias fails', async () => {
     const calls = [];
     const fakeExec = async (cmd, args) => {
       calls.push([cmd, ...args].join(' '));
@@ -166,16 +188,33 @@ describe('fixer review decision', () => {
         throw new Error('No module named pytest');
       }
       if (cmd === 'python' && args.includes('pytest')) {
-        const err = new Error('spawn python ENOENT');
-        err.code = 'ENOENT';
-        throw err;
+        throw new Error('Python was not found; run without arguments to install from the Microsoft Store');
       }
       return { stdout: 'OK', stderr: '' };
     };
 
-    const runner = await runProjectTests('.', fakeExec);
-    assert.equal(runner, 'py -m unittest discover -s isso/tests');
+    const result = await runProjectTests('.', fakeExec);
+    assert.equal(result.runner, 'py -m unittest discover -s isso/tests');
+    assert.equal(result.syntaxOnly, false);
     assert.equal(calls.length, 4);
+  });
+
+  it('falls back to compileall syntax check when runtime deps are missing', async () => {
+    const fakeExec = async (cmd, args) => {
+      if (cmd === 'py' && args.includes('compileall')) {
+        return { stdout: '', stderr: '' };
+      }
+      if (cmd === 'pytest') {
+        const err = new Error('spawn pytest ENOENT');
+        err.code = 'ENOENT';
+        throw err;
+      }
+      throw new Error("ModuleNotFoundError: No module named 'werkzeug'");
+    };
+
+    const result = await runProjectTests('.', fakeExec);
+    assert.equal(result.syntaxOnly, true);
+    assert.match(result.runner, /compileall/);
   });
 });
 

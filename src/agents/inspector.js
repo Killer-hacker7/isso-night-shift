@@ -17,8 +17,83 @@ const execFilePromise = promisify(execFile);
 const PIP_TIMEOUT_MS = 60_000;
 const MAX_OUTDATED_DEPS = 10;
 const MAX_DOCS_FINDINGS = 10;
+const MAX_CODE_FINDINGS = 5;
 
 const DOC_REF_PATTERN = /`([a-zA-Z0-9_./-]+\.(?:py|js|md|rst|yml|yaml|cfg|ini|toml|txt))`/g;
+const TODO_COMMENT_PATTERN = /#\s*(TODO|FIXME|HACK|XXX)\b[:\s]*(.*)/;
+const BROAD_EXCEPT_PATTERN = /^\s*except\s+Exception(\s+as\s+\w+)?\s*:/;
+const LEGACY_PERCENT_FMT_PATTERN = /"[^"]*%(?:[sdif]|[(]\w+[)][sdif])[^"]*"\s*%/;
+
+function listPythonFiles(dirPath, collected = []) {
+  if (!fs.existsSync(dirPath)) {
+    return collected;
+  }
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    const full = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === 'tests' || entry.name === '__pycache__' || entry.name.startsWith('.')) {
+        continue;
+      }
+      listPythonFiles(full, collected);
+    } else if (entry.isFile() && entry.name.endsWith('.py')) {
+      collected.push(full);
+    }
+  }
+  return collected;
+}
+
+/**
+ * Scans Python source files under isso/ (excluding tests/) for real maintenance chores:
+ * TODO/FIXME/HACK/XXX notes, broad `except Exception:`, and legacy `%` string formatting.
+ */
+export function scanPythonCodeIssues(projectPath, maxFindings = MAX_CODE_FINDINGS) {
+  const pkgDir = path.join(projectPath, 'isso');
+  const files = listPythonFiles(pkgDir).sort();
+  const findings = [];
+
+  for (const fullPath of files) {
+    const relFile = path.relative(projectPath, fullPath).replaceAll('\\', '/');
+    const lines = fs.readFileSync(fullPath, 'utf8').split(/\r?\n/);
+
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const lineNo = i + 1;
+
+      const todoMatch = TODO_COMMENT_PATTERN.exec(line);
+      if (todoMatch) {
+        findings.push({
+          type: 'code_smell',
+          file: relFile,
+          rule: `python:${todoMatch[1].toLowerCase()}-comment`,
+          line_hint: lineNo,
+          summary: `Address ${todoMatch[1]} comment in ${relFile}:${lineNo} (${todoMatch[2].trim() || 'review note'})`,
+        });
+      } else if (BROAD_EXCEPT_PATTERN.test(line)) {
+        findings.push({
+          type: 'code_smell',
+          file: relFile,
+          rule: 'python:broad-except',
+          line_hint: lineNo,
+          summary: `Narrow broad except Exception clause in ${relFile}:${lineNo}`,
+        });
+      } else if (LEGACY_PERCENT_FMT_PATTERN.test(line)) {
+        findings.push({
+          type: 'code_smell',
+          file: relFile,
+          rule: 'python:legacy-percent-format',
+          line_hint: lineNo,
+          summary: `Modernize legacy % string formatting in ${relFile}:${lineNo}`,
+        });
+      }
+
+      if (findings.length >= maxFindings) {
+        return findings;
+      }
+    }
+  }
+
+  return findings;
+}
 
 export async function scanOutdatedDeps(projectPath, execFn = execFilePromise) {
   try {
@@ -92,6 +167,7 @@ export async function runInspector(
     fetchSonarFn = fetchSonarIssues,
     scanDepsFn = scanOutdatedDeps,
     scanDocsFn = scanDocsMismatches,
+    scanCodeFn = scanPythonCodeIssues,
     logOptions,
   } = {},
 ) {
@@ -108,6 +184,7 @@ export async function runInspector(
   let sonarCount = 0;
   let depCount = 0;
   let docsCount = 0;
+  let codeCount = 0;
 
   if (!collected) {
     collected = [];
@@ -130,6 +207,10 @@ export async function runInspector(
     const docs = scanDocsFn(projectPath);
     docsCount = docs.length;
     collected.push(...docs);
+
+    const codeIssues = scanCodeFn(projectPath);
+    codeCount = codeIssues.length;
+    collected.push(...codeIssues);
   }
 
   let added = 0;
@@ -141,7 +222,7 @@ export async function runInspector(
   }
 
   writeCheckpoint(stateDir, checkpoint);
-  const summary = `pass ${checkpoint.pass}: ${added} new finding(s) (sonar=${sonarCount}, deps=${depCount}, docs=${docsCount}), ${checkpoint.tasks.length} total`;
+  const summary = `pass ${checkpoint.pass}: ${added} new finding(s) (sonar=${sonarCount}, deps=${depCount}, docs=${docsCount}, code=${codeCount}), ${checkpoint.tasks.length} total`;
   logEvent('inspector', 0, summary, null, '-', logOptions);
   console.log(`Inspector ${summary}`);
 
