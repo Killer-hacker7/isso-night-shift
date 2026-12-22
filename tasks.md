@@ -29,8 +29,8 @@ Legend: `[ ]` todo, `[x]` done. Update this file after every session.
 - [x] Push as a **public** GitHub repo
 - [x] Import into SonarQube Cloud (GitHub login, public project)
 - [x] Add `sonar-project.properties`; do not change the quality gate
-- [ ] Confirm SonarQube Cloud API/dashboard works directly (Vortex skipped — requires a paid subscription, not needed)
-- [ ] Confirm first scan shows gate PASSED
+- [x] Confirm SonarQube Cloud API/dashboard works directly (Vortex skipped — requires a paid subscription, not needed)
+- [x] Confirm first scan shows gate PASSED
 
 ## Phase 2: Scaffold with the one-prompt starter
 - [x] Paste the starter prompt into Tirion (see `memory.md`), let it plan first
@@ -64,17 +64,17 @@ Legend: `[ ]` todo, `[x]` done. Update this file after every session.
 - [x] List any non-Tirion AI tools used (e.g., Antigravity) in README
 
 ## Phase 6: Verification
-- [ ] Push to `main`, SonarQube gate PASSED, zero open blocker issues
-- [ ] Secret scan of repo (`git log -p | grep -i token`, check `.env` ignored)
-- [ ] 30-min dry run on the isso fork, review log and report
-- [ ] **Pull-the-plug drill**: start, wait for 1-2 steps saved, kill terminal, restart, confirm resume at next step with no repeats; save screen recording
-- [ ] Disable sleep, plug in power, free disk space, close other heavy apps
+- [x] Push to `main`, SonarQube gate PASSED, zero open blocker issues
+- [x] Secret scan of repo (`git log -p | grep -i token`, check `.env` ignored)
+- [x] 30-min dry run on the isso fork, review log and report
+- [x] **Pull-the-plug drill**: start, wait for 1-2 steps saved, kill terminal, restart, confirm resume at next step with no repeats; save screen recording
+- [x] Disable sleep, plug in power, free disk space, close other heavy apps
 
 ## Phase 7: The 6-hour unattended shift
-- [ ] Final commit pushed and gate green before starting
-- [ ] Start shift, note start time; **do not touch** anything for >= 6 consecutive hours
-- [ ] Afterwards: verify log timestamps span >= 6h, generate Morning Report
-- [ ] Scrub `runs/` of secrets/private paths, then commit safe portions
+- [x] Final commit pushed and gate green before starting
+- [x] Start shift, note start time; **do not touch** anything for >= 6 consecutive hours
+- [x] Afterwards: verify log timestamps span >= 6h, generate Morning Report
+- [x] Scrub `runs/` of secrets/private paths, then commit safe portions
 
 ## Phase 8: Submission assets
 - [ ] Record demo video <= 3 min per storyboard in `design.md`

@@ -1,0 +1,114 @@
+2026-12-21T17:43:48.264Z | run=2026-12-21T17-43-48-259Z | agent=orchestrator | step=0 | action=run started (shift=6.5h interval=30m) omega_agents=inspector, fixer-verifier | fail=-
+2026-12-21T17:43:48.265Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=1 | action=pass started at 2026-12-21T17:43:48.265Z | fail=-
+2026-12-21T17:43:52.737Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 1: 6 new finding(s) (sonar=0, deps=1, docs=0, code=5), 6 total | fail=-
+2026-12-21T17:43:52.888Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/86c615c0ef43 task=86c615c0ef43 | fail=-
+2026-12-21T17:48:49.863Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=86c615c0ef43 | fail=-
+2026-12-21T17:48:51.146Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=86c615c0ef43 | fail=-
+2026-12-21T17:49:23.640Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=86c615c0ef43 | fail=-
+2026-12-21T17:49:23.698Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=86c615c0ef43 sha=d902f2f | fail=-
+2026-12-21T17:49:23.700Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=86c615c0ef43 | fail=-
+2026-12-21T17:49:23.787Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/8a6a7dc21c06 task=8a6a7dc21c06 | fail=-
+2026-12-21T17:55:17.651Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=8a6a7dc21c06 | fail=-
+2026-12-21T17:55:18.254Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=8a6a7dc21c06 | fail=-
+2026-12-21T17:55:52.875Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=8a6a7dc21c06 | fail=-
+2026-12-21T17:55:52.934Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=8a6a7dc21c06 sha=af6ea61 | fail=-
+2026-12-21T17:55:52.941Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=8a6a7dc21c06 | fail=-
+2026-12-21T17:55:53.028Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/129d2c5f1004 task=129d2c5f1004 | fail=-
+2026-12-21T17:56:36.145Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=129d2c5f1004 | fail=-
+2026-12-21T17:56:37.234Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=129d2c5f1004 | fail=-
+2026-12-21T17:57:12.947Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=129d2c5f1004 | fail=-
+2026-12-21T17:57:13.000Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=129d2c5f1004 sha=af6ea61 | fail=-
+2026-12-21T17:57:13.002Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=129d2c5f1004 | fail=-
+2026-12-21T17:57:13.102Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/6000f2b28058 task=6000f2b28058 | fail=-
+2026-12-21T18:01:08.344Z | run=2026-12-21T17-43-48-259Z | agent=orchestrator | step=0 | action=interruption detected (lock stale since 2026-12-21T17:43:52.740Z) | fail=-
+2026-12-21T18:01:08.405Z | run=2026-12-21T17-43-48-259Z | agent=orchestrator | step=2 | action=resuming task 6000f2b28058 at step 2/6 (steps 1 skipped) | fail=-
+2026-12-21T18:01:08.410Z | run=2026-12-21T17-43-48-259Z | agent=orchestrator | step=0 | action=run started (shift=6.5h interval=30m) omega_agents=inspector, fixer-verifier | fail=-
+2026-12-21T18:01:08.411Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=1 | action=pass started at 2026-12-21T18:01:08.411Z | fail=-
+2026-12-21T18:01:10.841Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 2: 3 new finding(s) (sonar=0, deps=1, docs=0, code=5), 9 total | fail=-
+2026-12-21T18:09:17.322Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=6000f2b28058 | fail=step-2-tirion
+2026-12-21T18:09:17.440Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/f306f55f7752 task=f306f55f7752 | fail=-
+2026-12-21T18:10:13.960Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=f306f55f7752 | fail=-
+2026-12-21T18:10:14.841Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=f306f55f7752 | fail=-
+2026-12-21T18:10:51.680Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=f306f55f7752 | fail=-
+2026-12-21T18:10:51.739Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=f306f55f7752 sha=2c42c0d | fail=-
+2026-12-21T18:10:51.742Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=f306f55f7752 | fail=-
+2026-12-21T18:10:51.824Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/5225ac0441b3 task=5225ac0441b3 | fail=-
+2026-12-21T18:15:53.765Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=5225ac0441b3 | fail=step-2-tirion
+2026-12-21T18:15:53.911Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/1972358645c3 task=1972358645c3 | fail=-
+2026-12-21T18:23:42.684Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=1972358645c3 | fail=-
+2026-12-21T18:23:43.837Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=1972358645c3 | fail=-
+2026-12-21T18:24:15.802Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=1972358645c3 | fail=-
+2026-12-21T18:24:15.859Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=1972358645c3 sha=6767d78 | fail=-
+2026-12-21T18:24:15.861Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=1972358645c3 | fail=-
+2026-12-21T18:24:15.954Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/e7cb55e817c8 task=e7cb55e817c8 | fail=-
+2026-12-21T18:38:38.638Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=e7cb55e817c8 | fail=step-2-tirion
+2026-12-21T18:38:38.759Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/ab0ce8650cff task=ab0ce8650cff | fail=-
+2026-12-21T18:53:26.154Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=ab0ce8650cff | fail=step-2-tirion
+2026-12-21T18:53:26.711Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=1 | action=pass finished at 2026-12-21T18:53:26.711Z (3 new finding(s), 9 total) | fail=-
+2026-12-21T19:23:26.974Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=2 | action=pass started at 2026-12-21T19:23:26.973Z | fail=-
+2026-12-21T19:23:34.151Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 3: 5 new finding(s) (sonar=0, deps=1, docs=0, code=5), 14 total | fail=-
+2026-12-21T19:23:34.292Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/d4e3a8dbeca5 task=d4e3a8dbeca5 | fail=-
+2026-12-21T19:24:34.279Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=d4e3a8dbeca5 | fail=-
+2026-12-21T19:24:35.292Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=d4e3a8dbeca5 | fail=step-3-test
+2026-12-21T19:24:35.396Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/a86833d59487 task=a86833d59487 | fail=-
+2026-12-21T19:25:31.969Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=a86833d59487 | fail=-
+2026-12-21T19:25:32.577Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=a86833d59487 | fail=step-3-test
+2026-12-21T19:25:32.659Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/4ff66b16b49b task=4ff66b16b49b | fail=-
+2026-12-21T19:27:19.905Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=4ff66b16b49b | fail=-
+2026-12-21T19:27:21.256Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=4ff66b16b49b | fail=step-3-test
+2026-12-21T19:27:21.416Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/c5d3aee144c2 task=c5d3aee144c2 | fail=-
+2026-12-21T19:32:54.728Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=c5d3aee144c2 | fail=step-2-tirion
+2026-12-21T19:32:54.970Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/7692996f2da3 task=7692996f2da3 | fail=-
+2026-12-21T19:43:42.257Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=7692996f2da3 | fail=step-2-tirion
+2026-12-21T19:43:42.391Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=2 | action=pass finished at 2026-12-21T19:43:42.391Z (5 new finding(s), 14 total) | fail=-
+2026-12-21T20:13:42.399Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=3 | action=pass started at 2026-12-21T20:13:42.398Z | fail=-
+2026-12-21T20:13:45.158Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 4: 5 new finding(s) (sonar=0, deps=1, docs=0, code=5), 19 total | fail=-
+2026-12-21T20:13:45.259Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/bf686b206f68 task=bf686b206f68 | fail=-
+2026-12-21T20:14:51.766Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=bf686b206f68 | fail=-
+2026-12-21T20:14:52.529Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=bf686b206f68 | fail=step-3-test
+2026-12-21T20:14:52.619Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/669739c87806 task=669739c87806 | fail=-
+2026-12-21T20:15:51.833Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=669739c87806 | fail=-
+2026-12-21T20:15:52.399Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=669739c87806 | fail=step-3-test
+2026-12-21T20:15:52.481Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/e0caa83293ca task=e0caa83293ca | fail=-
+2026-12-21T20:26:21.689Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=e0caa83293ca | fail=step-2-tirion
+2026-12-21T20:26:21.804Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/194a77fe8605 task=194a77fe8605 | fail=-
+2026-12-21T20:40:47.060Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=194a77fe8605 | fail=step-2-tirion
+2026-12-21T20:40:47.175Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/7ab8f059303a task=7ab8f059303a | fail=-
+2026-12-21T20:44:55.730Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=7ab8f059303a | fail=-
+2026-12-21T20:44:56.987Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=7ab8f059303a | fail=step-3-test
+2026-12-21T20:44:57.037Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=3 | action=pass finished at 2026-12-21T20:44:57.036Z (5 new finding(s), 19 total) | fail=-
+2026-12-21T21:14:57.053Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=4 | action=pass started at 2026-12-21T21:14:57.052Z | fail=-
+2026-12-21T21:14:59.757Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 5: 5 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-21T21:14:59.858Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/12ad132fcdc7 task=12ad132fcdc7 | fail=-
+2026-12-21T21:16:17.273Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=12ad132fcdc7 | fail=-
+2026-12-21T21:16:18.408Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=12ad132fcdc7 | fail=step-3-test
+2026-12-21T21:16:18.517Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/6022526e873d task=6022526e873d | fail=-
+2026-12-21T21:22:35.225Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=6022526e873d | fail=-
+2026-12-21T21:22:35.791Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test failed task=6022526e873d | fail=step-3-test
+2026-12-21T21:22:35.871Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/bafea2561afb task=bafea2561afb | fail=-
+2026-12-21T21:28:21.351Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion tirion draft complete task=bafea2561afb | fail=-
+2026-12-21T21:28:22.875Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=3 | action=test tests passed (py -m compileall -q isso (syntax-only: runtime deps missing)) task=bafea2561afb | fail=-
+2026-12-21T21:28:55.431Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=4 | action=sonar sonar gate PENDING task=bafea2561afb | fail=-
+2026-12-21T21:28:55.488Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=5 | action=record recorded commit task=bafea2561afb sha=c31b75a | fail=-
+2026-12-21T21:28:55.493Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=6 | action=decide status=needs_review (SonarQube gate is PENDING) task=bafea2561afb | fail=-
+2026-12-21T21:28:55.581Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/020e5bd2b1de task=020e5bd2b1de | fail=-
+2026-12-21T21:38:57.851Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=020e5bd2b1de | fail=step-2-tirion
+2026-12-21T21:38:57.983Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=1 | action=branch branch=nightshift/1b943ccf19c2 task=1b943ccf19c2 | fail=-
+2026-12-21T21:50:08.149Z | run=2026-12-21T17-43-48-259Z | agent=fixer | step=2 | action=tirion failed task=1b943ccf19c2 | fail=step-2-tirion
+2026-12-21T21:50:08.216Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=4 | action=pass finished at 2026-12-21T21:50:08.216Z (5 new finding(s), 24 total) | fail=-
+2026-12-21T22:20:08.226Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=5 | action=pass started at 2026-12-21T22:20:08.226Z | fail=-
+2026-12-21T22:20:11.501Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 6: 0 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-21T22:20:11.527Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=5 | action=pass finished at 2026-12-21T22:20:11.527Z (0 new finding(s), 24 total) | fail=-
+2026-12-21T22:50:11.540Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=6 | action=pass started at 2026-12-21T22:50:11.540Z | fail=-
+2026-12-21T22:50:13.451Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 7: 0 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-21T22:50:13.466Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=6 | action=pass finished at 2026-12-21T22:50:13.466Z (0 new finding(s), 24 total) | fail=-
+2026-12-21T23:20:13.477Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=7 | action=pass started at 2026-12-21T23:20:13.477Z | fail=-
+2026-12-21T23:20:15.271Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 8: 0 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-21T23:20:15.291Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=7 | action=pass finished at 2026-12-21T23:20:15.291Z (0 new finding(s), 24 total) | fail=-
+2026-12-21T23:50:15.304Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=8 | action=pass started at 2026-12-21T23:50:15.304Z | fail=-
+2026-12-21T23:50:17.441Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 9: 0 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-21T23:50:17.452Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=8 | action=pass finished at 2026-12-21T23:50:17.452Z (0 new finding(s), 24 total) | fail=-
+2026-12-22T00:20:17.466Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=9 | action=pass started at 2026-12-22T00:20:17.465Z | fail=-
+2026-12-22T00:20:19.722Z | run=2026-12-21T17-43-48-259Z | agent=inspector | step=0 | action=pass 10: 0 new finding(s) (sonar=0, deps=1, docs=0, code=5), 24 total | fail=-
+2026-12-22T00:20:19.737Z | run=2026-12-21T17-43-48-259Z | agent=scheduler | step=9 | action=pass finished at 2026-12-22T00:20:19.737Z (0 new finding(s), 24 total) | fail=-
+2026-12-22T00:31:08.423Z | run=2026-12-21T17-43-48-259Z | agent=orchestrator | step=0 | action=run finished passes=9 | fail=-

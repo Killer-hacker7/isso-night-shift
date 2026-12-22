@@ -65,6 +65,7 @@ _Append one line per session: date, what was done, what's next._
 - 2026-12-19: Repo pushed with MIT license; Phase 0-1 manual setup completed. Removed Vortex requirement (requires paid subscription; using SonarQube Cloud API/dashboard directly). Next: Phase 2 starter prompt in Tirion + `.env.example` and `sonar-project.properties`.
 - 2026-12-19: Tirion scaffolded initial project (`@future-agi/*` only). Fixed `lib/` -> `src/lib/`, hardened `src/lib/checkpoint.js` (fsync atomic writes, deterministic SHA-1 IDs, upsert, lock/heartbeat/stale detection, resume-at-next-step), aligned `src/lib/logger.js` with `design.md`, fixed `src/lib/tirion.js` (`execFile` + `cwd` + retries), and added passing `node --test` unit tests (8/8). Next: Phase 4 (real SonarQube API client, pip outdated, docs heuristic, scheduler, full `report.js`, `sonar-project.properties`, README).
 - 2026-12-19: Completed Phase 4 + Phase 5 docs (`src/lib/env.js`, `src/lib/sonar.js`, upgraded Inspector/Fixer/report/index, `src/scheduler.js`, `sonar-project.properties`, `README.md` listing Antigravity, `test/phase4.test.js`). All 15/15 unit tests pass. Next: run `node src/index.js --once`, push to `main`, verify SonarQube Cloud gate PASSED, run pull-the-plug crash drill.
+- 2026-12-22: Completed real **6.79-hour** unattended shift (`2026-12-21T17:43:48Z` -> `2026-12-22T00:31:08Z`, 114 log lines, 10 inspector passes, 24 real `isso` tasks, 6 completed all 6/6 steps to `needs_review`, 18 honest failures logged, 1 live crash recovery at step 2/6). Verified 0 secrets in `runs/` and `reports/`. Next: record <= 3 min demo video, X/LinkedIn posts, feedback form, submit before Wed Dec 23 6 PM IST.
 
 ## Open questions
 - Which OS/machine will run the 6-hour shift (must stay awake, plugged in)?
@@ -75,8 +76,8 @@ _Append one line per session: date, what was done, what's next._
 _(fill in as discovered)_
 
 ## Links to fill in
-- Submission repo: 
-- SonarQube Cloud project: 
+- Submission repo: https://github.com/Killer-hacker7/isso-night-shift
+- SonarQube Cloud project: https://sonarcloud.io/project/overview?id=Killer-hacker7_isso-night-shift
 - Demo video: 
 - X post: 
 - LinkedIn post: 
